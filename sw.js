@@ -1,8 +1,8 @@
 // Service worker Dompetku: supaya bisa dipasang sebagai aplikasi & langsung terbuka.
 // Halaman pembuka diambil dari simpanan HP dulu (cepat), versi terbaru dicek di belakang layar untuk dibuka berikutnya.
 // Data keuangan tetap diambil langsung dari Google (tidak disimpan di sini).
-var CACHE = 'dompetku-v7';
-var FILE = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/favicon-48.png'];
+var CACHE = 'dompetku-v8';
+var FILE = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/favicon-48.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(FILE.map(function (f) { return c.add(new Request(f, { cache: 'reload' })).catch(function () {}); })); // satu gagal, yang lain tetap disimpan
