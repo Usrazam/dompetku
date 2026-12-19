@@ -8,7 +8,7 @@
 <meta name="description" content="Dompetku: catat pemasukan, pengeluaran, dan tabungan dengan mudah.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dompetku">
 <title>Dompetku</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   html, body { margin: 0; height: 100%; background: #1f5c44; overflow: hidden; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; display: block; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; display: block; background: #1f5c44; }
   /* Layar pembuka: logo Dompetku sampai aplikasinya siap */
   #buka { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
     background: radial-gradient(120% 80% at 50% 0%, #2a7a58 0%, #1f5c44 60%, #18493a 100%); color: #fdf8ee;
@@ -50,7 +50,8 @@
 <iframe
   src="https://script.google.com/macros/s/AKfycbz66lWT3APFauhxR02V6ulVHhHjp6kywJNKormt5GK5JNPl8Exa8zYnoxMo93xUgsKUSg/exec"
   title="Dompetku"
-  allow="clipboard-write"
+  allow="clipboard-write; fullscreen"
+  allowfullscreen
   onload="cadangan(1000)"></iframe>
 <script>
   // Supaya bisa dipasang seperti aplikasi ("Tambahkan ke layar utama")
@@ -65,6 +66,13 @@
     var d = e.data; if (!d || typeof d !== 'object') return;
     if (d.dompetku === 'siap') tutupBuka();
     else if (d.dompetku === 'warna' && /^#[0-9a-f]{6}$/i.test(d.c || '') && metaWarna) metaWarna.setAttribute('content', d.c);
+    else if (d.dompetku === 'fullscreen') {
+      try {
+        var el = document.documentElement;
+        if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen({ navigationUI: 'hide' }).catch(function () {});
+        else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+      } catch (err) {}
+    }
   });
   // Cadangan: kalau sinyal tidak datang (mis. Dompetku versi lama), tutup juga
   var tCad = 0;
