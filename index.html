@@ -44,6 +44,18 @@
     animation: dk-spin .85s linear infinite;
   }
   @keyframes dk-spin { to { transform: rotate(360deg); } }
+  #dk-exit-toast {
+    position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
+    transform: translate(-50%, 16px); z-index: 99999;
+    background: rgba(11, 40, 62, 0.94); color: #F8FAFC;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    padding: 10px 18px; border-radius: 999px;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+  }
+  #dk-exit-toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
@@ -65,6 +77,7 @@
   title="DompetKu"
   allow="clipboard-write"
   onload="cadangan(150)"></iframe>
+<div id="dk-exit-toast" role="status" aria-live="polite">Tekan kembali sekali lagi untuk keluar</div>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
@@ -112,12 +125,28 @@
     armOuterGuard();
   } catch (e) {}
 
+  var lastBackExitAt = 0;
+  var exitToastTimer = null;
+  function showExitToast() {
+    var el = document.getElementById('dk-exit-toast');
+    if (!el) return;
+    el.classList.add('show');
+    clearTimeout(exitToastTimer);
+    exitToastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
   window.addEventListener('popstate', function () {
     if (allowExit) return;
-    var fr = document.getElementById('dk-frame');
-    if (fr && fr.contentWindow) {
-      try { fr.contentWindow.postMessage({ dompetku: 'back' }, '*'); } catch (e) {}
+    var now = Date.now();
+    if (lastBackExitAt && (now - lastBackExitAt) < 2500) {
+      lastBackExitAt = 0;
+      var el = document.getElementById('dk-exit-toast');
+      if (el) el.classList.remove('show');
+      allowExit = true;
+      try { history.back(); } catch (err) {}
+      return;
     }
+    lastBackExitAt = now;
+    showExitToast();
     armOuterGuard();
   });
 

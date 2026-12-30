@@ -1,5 +1,5 @@
 // Service worker DompetKu: shell instan + pembaruan diam-diam di latar belakang.
-var CACHE = 'dompetku-v13';
+var CACHE = 'dompetku-v14';
 var FILE = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/apple-touch-icon.png', '/favicon-48.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
