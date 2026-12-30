@@ -1,6 +1,6 @@
 {
-  "name": "Dompetku",
-  "short_name": "Dompetku",
+  "name": "DompetKu",
+  "short_name": "DompetKu",
   "description": "Catat pemasukan, pengeluaran, dan tabungan dengan mudah.",
   "lang": "id",
   "start_url": "/",
@@ -10,8 +10,8 @@
     "standalone"
   ],
   "orientation": "portrait",
-  "background_color": "#1f5c44",
-  "theme_color": "#000000",
+  "background_color": "#0B283E",
+  "theme_color": "#0B283E",
   "icons": [
     {
       "src": "icon-192.png",
